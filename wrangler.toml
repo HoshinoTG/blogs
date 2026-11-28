@@ -1,0 +1,9 @@
+# Cloudflare Workers 配置
+# Workers Builds 里执行 `npx wrangler deploy` 时，
+# 直接上传 Hugo 构建产物，不再触发 wrangler 的框架自动配置。
+name = "blogs"
+compatibility_date = "2026-11-28"
+
+[assets]
+directory = "./public"
+not_found_handling = "404-page"

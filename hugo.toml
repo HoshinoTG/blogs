@@ -1,3 +1,146 @@
-baseURL = 'https://example.org/'
-locale = 'en-us'
-title = 'My New Hugo Project'
+# ============================================================
+#  Hugo 站点配置（Stack 主题）
+#  主题文档：https://stack.cai.im/
+# ============================================================
+
+# 生产环境的正式地址。Cloudflare Pages 构建时会用 `-b $CF_PAGES_URL` 覆盖。
+# 绑定自定义域名后，建议把构建命令里的 -b 参数换成固定域名。
+baseURL = "https://blogs.pages.dev/"
+
+# 站点语言与标题
+locale = "zh-Hans-CN"
+title = "HoshinoTG 的博客"
+theme = "hugo-theme-stack"
+
+# zh 对应主题自带的 i18n/zh.toml（简体中文翻译）
+defaultContentLanguage = "zh"
+hasCJKLanguage = true
+enableEmoji = true
+enableRobotsTXT = true
+summaryLength = 70
+timeZone = "Asia/Shanghai"
+
+[pagination]
+    pagerSize = 5
+
+# 文章 URL：/p/文章名/；独立页面 URL：/页面名/
+[permalinks]
+    post = "/p/:slug/"
+    page = "/:slug/"
+
+# ------------------------------------------------------------
+# Markdown / 代码高亮
+# ------------------------------------------------------------
+[markup]
+    [markup.goldmark]
+        [markup.goldmark.renderer]
+            # 允许在 Markdown 里直接写 HTML
+            unsafe = true
+
+        [markup.goldmark.extensions]
+            [markup.goldmark.extensions.passthrough]
+                enable = true
+
+                [markup.goldmark.extensions.passthrough.delimiters]
+                    block = [["\\[", "\\]"], ["$$", "$$"]]
+                    inline = [["\\(", "\\)"]]
+
+    [markup.highlight]
+        noClasses = false
+        codeFences = true
+        guessSyntax = true
+        lineNoStart = 1
+        lineNos = true
+        lineNumbersInTable = true
+        tabWidth = 4
+
+    [markup.tableOfContents]
+        startLevel = 2
+        endLevel = 4
+        ordered = true
+
+# ------------------------------------------------------------
+# 主题参数
+# ------------------------------------------------------------
+[params]
+    mainSections = ["post"]
+    rssFullContent = true
+    favicon = "img/avatar.png"
+
+    [params.footer]
+        since = 2026
+        customText = ""
+
+    [params.dateFormat]
+        published = ":date_full"
+        lastUpdated = ":date_full"
+
+    [params.sidebar]
+        # 头像放在 assets/img/ 下，换图片直接替换同名文件即可
+        avatar = "img/avatar.png"
+        subtitle = "记录技术、折腾与生活"
+        emoji = "🐱"
+        compact = false
+
+    [params.article]
+        headingAnchor = false
+        math = false
+        toc = true
+        readingTime = true
+
+        [params.article.list]
+            showTags = true
+
+        [params.article.license]
+            enabled = false
+            default = "本文采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 许可协议"
+
+    [params.widgets]
+        homepage = [
+            { type = "search" },
+            { type = "archives", params = { limit = 5 } },
+            { type = "categories", params = { limit = 10 } },
+            { type = "tag-cloud", params = { limit = 10 } },
+        ]
+        page = [{ type = "toc" }]
+
+    [params.colorScheme]
+        toggle = true
+        default = "auto"
+
+    [params.opengraph.twitter]
+        card = "summary_large_image"
+
+    # 评论默认关闭。想开启时把 enabled 改成 true，
+    # 再按 https://stack.cai.im/config/comments 填好下面某个 provider。
+    [params.comments]
+        enabled = false
+        provider = "giscus"
+
+    [params.imageProcessing]
+        autoOrient = false
+
+        [params.imageProcessing.external]
+            timeout = "10s"
+
+        [params.imageProcessing.content]
+            widths = [800, 1600, 2400]
+            enabled = true
+
+        [params.imageProcessing.thumbnail]
+            enabled = true
+
+    [params.cookies]
+        enabled = false
+
+# ------------------------------------------------------------
+# 侧边栏社交图标
+# ------------------------------------------------------------
+[[menu.social]]
+    identifier = "github"
+    name = "GitHub"
+    url = "https://github.com/HoshinoTG"
+
+    [menu.social.params]
+        icon = "brand-github"
+        newTab = true

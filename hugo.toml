@@ -65,11 +65,11 @@ timeZone = "Asia/Shanghai"
 [params]
     mainSections = ["post"]
     rssFullContent = true
-    favicon = "img/avatar.png"
+    favicon = "img/favicon.png"
 
     [params.footer]
         since = 2026
-        customText = ""
+        customText = "Blue Archive 主题 · 官方素材版权归 NEXON Games / Yostar 所有"
 
     [params.dateFormat]
         published = ":date_full"
@@ -77,7 +77,7 @@ timeZone = "Asia/Shanghai"
 
     [params.sidebar]
         # 头像放在 assets/img/ 下，换图片直接替换同名文件即可
-        avatar = "img/avatar.png"
+        avatar = "img/avatar.jpg"
         subtitle = "记录技术、折腾与生活"
         emoji = "🐱"
         compact = false

@@ -9,6 +9,7 @@
 | Hugo | 0.170.1（extended） |
 | Stack | v4.0.3，以 git submodule 方式安装 |
 | Dart Sass | 1.108.2（Hugo ≥ 0.170 已移除 libsass，必须单独安装） |
+| 主题皮肤 | Blue Archive（`assets/scss/custom.scss` + 首页头图） |
 | 部署 | Cloudflare Workers + Static Assets（Workers Builds，推送 `main` 自动构建） |
 
 ## 目录结构
@@ -16,7 +17,14 @@
 ```text
 .
 ├── archetypes/default.md       # 新建文章模板
-├── assets/img/avatar.png       # 站点头像（替换同名文件即可）
+├── assets/
+│   ├── img/avatar.jpg          # 站点头像
+│   ├── img/favicon.png         # 站点图标
+│   ├── img/ba/hero.jpg         # 首页头图（官方壁纸）
+│   └── scss/custom.scss        # Blue Archive 皮肤样式
+├── layouts/
+│   ├── home.html               # 首页布局（头图 + 文章列表）
+│   └── _partials/ba-hero.html  # 头图 partial
 ├── content/
 │   ├── _index.md               # 首页
 │   ├── post/                   # 文章（page bundle，一篇一个目录）
@@ -87,6 +95,28 @@ cd ../..
 git add themes/hugo-theme-stack
 git commit -m "chore: bump Stack theme"
 ```
+
+## 主题定制（Blue Archive）
+
+在 Stack 基础上做了一套蔚蓝档案风格的皮肤：
+
+| 内容 | 位置 |
+| --- | --- |
+| 配色 / 卡片 / 标签 / 头图样式 | `assets/scss/custom.scss` |
+| 首页头图布局 | `layouts/home.html` + `layouts/_partials/ba-hero.html` |
+| 头图图片 | `assets/img/ba/hero.jpg`（建议 1600×900） |
+| 头像 | `assets/img/avatar.jpg` |
+| 站点图标 | `assets/img/favicon.png` |
+
+想换头图，直接替换 `assets/img/ba/hero.jpg` 后重新构建即可；想改文案，
+编辑 `layouts/_partials/ba-hero.html`。
+
+素材来源：《蔚蓝档案》国服官网（<https://bluearchive-cn.com/>）的官方壁纸，
+头像为官方 Hoshino 插画。素材版权归 NEXON Games / Yostar 所有，仅用于个人
+博客的装饰，站点页脚也保留了版权说明。
+
+> 注意：`layouts/home.html` 覆盖了主题的同名文件，升级 Stack 后如果首页结构
+> 有变化，需要对照主题的 `layouts/home.html` 同步一下。
 
 ## 部署到 Cloudflare
 

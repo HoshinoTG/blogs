@@ -1,0 +1,13 @@
+{{- $hero := resources.Get "img/ba/hero.jpg" -}}
+<section class="ba-hero">
+    {{- with $hero }}
+    <div class="ba-hero__bg" role="img" aria-label="《蔚蓝档案》官方壁纸：黄昏的铁道口" style="background-image: url('{{ .RelPermalink }}')"></div>
+    {{- end }}
+    <div class="ba-hero__overlay"></div>
+    <span class="ba-hero__halo" aria-hidden="true"></span>
+    <div class="ba-hero__content">
+        <p class="ba-hero__badge">BLUE ARCHIVE</p>
+        <h2 class="ba-hero__title">{{ .Site.Title }}</h2>
+        <p class="ba-hero__subtitle">{{ .Site.Params.sidebar.subtitle }}</p>
+    </div>
+</section>

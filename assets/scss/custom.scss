@@ -1,0 +1,382 @@
+/* ============================================================
+   Blue Archive 主题皮肤
+   - 配色：蔚蓝档案的蓝白 + 青色高光
+   - 素材：蔚蓝档案国服官网壁纸（bluearchive-cn.com）
+   - 说明：覆盖 Stack 主题变量与少量组件样式
+   ============================================================ */
+
+/* ---------- 调色板 ---------- */
+:root {
+    --ba-blue: #1f7ae0;
+    --ba-blue-dark: #155fb8;
+    --ba-cyan: #7fd8ff;
+    --ba-sky: #58b6ff;
+
+    --body-background: #eef7ff;
+    --accent-color: var(--ba-blue);
+    --accent-color-darker: var(--ba-blue-dark);
+    --accent-color-text: #ffffff;
+    --body-text-color: #46617c;
+
+    --card-background: #ffffff;
+    --card-background-selected: #e6f3ff;
+    --card-text-color-main: #0f2a45;
+    --card-text-color-secondary: #46617c;
+    --card-text-color-tertiary: #6d87a0;
+    --card-separator-color: rgba(31, 122, 224, 0.14);
+    --card-border-radius: 16px;
+    --tag-border-radius: 999px;
+
+    --shadow-l1: 0 6px 22px -14px rgba(15, 76, 143, 0.5), 0 0 2px rgba(31, 122, 224, 0.08);
+    --shadow-l2: 0 16px 36px -18px rgba(15, 76, 143, 0.6), 0 2px 8px rgba(31, 122, 224, 0.1);
+
+    --blockquote-background-color: #f2f9ff;
+    --code-background-color: rgba(31, 122, 224, 0.08);
+    --code-text-color: #2a5f96;
+    --table-border-color: rgba(31, 122, 224, 0.18);
+    --tr-even-background-color: rgba(31, 122, 224, 0.04);
+    --kbd-border-color: rgba(31, 122, 224, 0.25);
+    --link-background-color: 31, 122, 224;
+
+    --alert-note-color: #1f7ae0;
+    --alert-note-background: rgba(31, 122, 224, 0.08);
+}
+
+:root[data-scheme="dark"] {
+    --body-background: #07131f;
+    --accent-color: #5ab6ff;
+    --accent-color-darker: #8fd0ff;
+    --accent-color-text: #04101c;
+    --body-text-color: rgba(214, 234, 255, 0.72);
+
+    --card-background: #0e2137;
+    --card-background-selected: rgba(90, 182, 255, 0.16);
+    --card-text-color-main: #e9f4ff;
+    --card-text-color-secondary: rgba(214, 234, 255, 0.78);
+    --card-text-color-tertiary: rgba(214, 234, 255, 0.55);
+    --card-separator-color: rgba(90, 182, 255, 0.16);
+
+    --shadow-l1: 0 6px 22px -14px rgba(0, 0, 0, 0.75);
+    --shadow-l2: 0 16px 36px -18px rgba(0, 0, 0, 0.8);
+
+    --blockquote-background-color: rgba(90, 182, 255, 0.08);
+    --code-background-color: rgba(90, 182, 255, 0.12);
+    --code-text-color: #a6d4ff;
+    --table-border-color: rgba(90, 182, 255, 0.2);
+    --tr-even-background-color: rgba(90, 182, 255, 0.05);
+
+    --alert-note-color: #5ab6ff;
+    --alert-note-background: rgba(90, 182, 255, 0.12);
+}
+
+/* ---------- 背景：淡蓝渐变 + 浅网格 ---------- */
+body {
+    background-color: var(--body-background);
+    background-image:
+        radial-gradient(1100px 620px at 108% -12%, rgba(88, 182, 255, 0.3), transparent 62%),
+        radial-gradient(900px 520px at -12% 108%, rgba(127, 216, 255, 0.22), transparent 60%),
+        linear-gradient(rgba(31, 122, 224, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(31, 122, 224, 0.05) 1px, transparent 1px);
+    background-size: auto, auto, 32px 32px, 32px 32px;
+    background-attachment: fixed;
+}
+
+:root[data-scheme="dark"] body {
+    background-image:
+        radial-gradient(1100px 620px at 108% -12%, rgba(34, 105, 190, 0.42), transparent 62%),
+        radial-gradient(900px 520px at -12% 108%, rgba(20, 70, 130, 0.38), transparent 60%),
+        linear-gradient(rgba(127, 216, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(127, 216, 255, 0.05) 1px, transparent 1px);
+    background-size: auto, auto, 32px 32px, 32px 32px;
+}
+
+/* ---------- 卡片 ---------- */
+.article-list > article,
+.article-list--compact,
+.article-list--tile article,
+.pagination,
+.widget {
+    border: 1px solid rgba(31, 122, 224, 0.1);
+}
+
+:root[data-scheme="dark"] .article-list > article,
+:root[data-scheme="dark"] .article-list--compact,
+:root[data-scheme="dark"] .article-list--tile article,
+:root[data-scheme="dark"] .pagination,
+:root[data-scheme="dark"] .widget {
+    border-color: rgba(90, 182, 255, 0.14);
+}
+
+.article-list > article {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 22px 44px -26px rgba(15, 76, 143, 0.65), 0 0 0 1px rgba(31, 122, 224, 0.14);
+    }
+
+    .article-image img {
+        transition: transform 0.6s ease;
+    }
+
+    &:hover .article-image img {
+        transform: scale(1.04);
+    }
+}
+
+/* ---------- 头像发光 / 站点标题 ---------- */
+.left-sidebar .site-avatar .site-logo {
+    box-shadow:
+        0 0 0 4px rgba(255, 255, 255, 0.95),
+        0 0 0 7px rgba(31, 122, 224, 0.22),
+        0 16px 30px -14px rgba(17, 92, 173, 0.65);
+}
+
+.left-sidebar .site-name a {
+    background-image: linear-gradient(100deg, #1f7ae0 10%, #49b8ff 75%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* ---------- 侧边栏菜单 ---------- */
+#main-menu .menu li a {
+    border-radius: 10px;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+#main-menu .menu li a:hover {
+    background-color: rgba(31, 122, 224, 0.08);
+    color: var(--accent-color);
+}
+
+#main-menu .menu li.current > a {
+    background-image: linear-gradient(90deg, rgba(31, 122, 224, 0.16), rgba(127, 216, 255, 0.06));
+    color: var(--accent-color);
+}
+
+:root[data-scheme="dark"] #main-menu .menu li a:hover {
+    background-color: rgba(90, 182, 255, 0.12);
+}
+
+:root[data-scheme="dark"] #main-menu .menu li.current > a {
+    background-image: linear-gradient(90deg, rgba(90, 182, 255, 0.2), rgba(90, 182, 255, 0.04));
+}
+
+/* ---------- 标签 / 分类 ---------- */
+.article-category a,
+.article-tags a {
+    background-color: #e8f4ff;
+    color: #1465b8;
+    border: 1px solid rgba(31, 122, 224, 0.18);
+    padding: 5px 14px;
+    font-weight: 500;
+
+    &:hover {
+        background-color: var(--ba-blue);
+        color: #fff;
+    }
+}
+
+:root[data-scheme="dark"] .article-category a,
+:root[data-scheme="dark"] .article-tags a {
+    background-color: rgba(90, 182, 255, 0.14);
+    color: #a6d4ff;
+    border-color: rgba(90, 182, 255, 0.22);
+
+    &:hover {
+        background-color: var(--accent-color);
+        color: var(--accent-color-text);
+    }
+}
+
+.tagCloud-tags a {
+    background-color: #f4faff;
+    color: #1b6fc4;
+    border: 1px solid rgba(31, 122, 224, 0.12);
+
+    &:hover {
+        background-color: #e8f4ff;
+        color: var(--ba-blue);
+    }
+}
+
+:root[data-scheme="dark"] .tagCloud-tags a {
+    background-color: rgba(90, 182, 255, 0.1);
+    color: #a6d4ff;
+    border-color: rgba(90, 182, 255, 0.18);
+}
+
+/* ---------- 搜索框 ---------- */
+.search-form input {
+    background-color: #f4faff;
+    border: 1px solid rgba(31, 122, 224, 0.18);
+    color: var(--card-text-color-main);
+    border-radius: 10px;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+
+    &:focus {
+        outline: none;
+        border-color: var(--ba-blue);
+        box-shadow: 0 0 0 3px rgba(31, 122, 224, 0.15);
+    }
+}
+
+:root[data-scheme="dark"] .search-form input {
+    background-color: rgba(90, 182, 255, 0.08);
+    border-color: rgba(90, 182, 255, 0.2);
+}
+
+/* ---------- 翻页 ---------- */
+.pagination .page-link.current {
+    background-color: var(--ba-blue);
+    color: #fff;
+}
+
+.pagination .page-link:hover:not(.current):not(.disabled) {
+    background-color: rgba(31, 122, 224, 0.1);
+    color: var(--ba-blue);
+}
+
+/* ---------- 正文链接 / 选中 ---------- */
+.article-content a {
+    color: var(--ba-blue);
+}
+
+:root[data-scheme="dark"] .article-content a {
+    color: var(--accent-color);
+}
+
+::selection {
+    background: rgba(88, 182, 255, 0.35);
+}
+
+/* ---------- 首页头图（Hoshino / 官方壁纸） ---------- */
+.ba-hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 300px;
+    margin-bottom: var(--section-separation);
+    border-radius: calc(var(--card-border-radius) + 4px);
+    overflow: hidden;
+    isolation: isolate;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 24px 50px -30px rgba(6, 40, 80, 0.8);
+
+    &__bg {
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        background-position: center 62%;
+        background-size: cover;
+        transform: scale(1.02);
+    }
+
+    &__overlay {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background:
+            linear-gradient(92deg, rgba(6, 26, 48, 0.9) 0%, rgba(6, 26, 48, 0.62) 42%, rgba(6, 26, 48, 0.06) 100%),
+            linear-gradient(0deg, rgba(6, 26, 48, 0.55) 0%, transparent 55%);
+    }
+
+    &__content {
+        position: relative;
+        max-width: 640px;
+        padding: 30px 34px;
+        color: #fff;
+    }
+
+    &__badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 5px 12px;
+        margin: 0;
+        border: 1px solid rgba(127, 216, 255, 0.55);
+        border-radius: 999px;
+        background: rgba(31, 122, 224, 0.28);
+        color: #cdeaff;
+        font-size: 1.2rem;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        backdrop-filter: blur(4px);
+    }
+
+    &__title {
+        margin: 14px 0 8px;
+        color: #fff;
+        font-size: 3.4rem;
+        line-height: 1.15;
+        text-shadow: 0 4px 24px rgba(0, 20, 40, 0.55);
+    }
+
+    &__subtitle {
+        margin: 0;
+        color: rgba(235, 247, 255, 0.85);
+        font-size: 1.5rem;
+    }
+
+    &__halo {
+        position: absolute;
+        top: 22px;
+        right: 26px;
+        width: 64px;
+        height: 64px;
+        border: 2px solid rgba(127, 216, 255, 0.55);
+        border-radius: 50%;
+        box-shadow: 0 0 24px rgba(127, 216, 255, 0.55), inset 0 0 18px rgba(127, 216, 255, 0.25);
+        opacity: 0.85;
+        animation: ba-halo-pulse 4s ease-in-out infinite;
+    }
+}
+
+@keyframes ba-halo-pulse {
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.72;
+    }
+
+    50% {
+        transform: scale(1.06);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 767px) {
+    .ba-hero {
+        min-height: 220px;
+    }
+
+    .ba-hero__content {
+        padding: 22px;
+    }
+
+    .ba-hero__title {
+        font-size: 2.4rem;
+    }
+
+    .ba-hero__halo {
+        top: 14px;
+        right: 14px;
+        width: 44px;
+        height: 44px;
+    }
+}
+
+/* ---------- 滚动条 ---------- */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background-image: linear-gradient(180deg, #58b6ff, #1f7ae0);
+    border-radius: 999px;
+}
+
+:root[data-scheme="dark"] ::-webkit-scrollbar-thumb {
+    background-image: linear-gradient(180deg, #5ab6ff, #1c5ea0);
+}

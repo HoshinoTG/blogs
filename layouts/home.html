@@ -1,0 +1,25 @@
+{{ define "main" }}
+    {{- /*
+      首页布局（覆盖 Stack 默认 home.html）
+      在文章列表上方加入《蔚蓝档案》主题头图。
+      注意：升级 Stack 主题后如需同步，可对比主题的 layouts/home.html。
+    */ -}}
+    {{- $paginator := partial "helper/paginator.html" . -}}
+
+    {{- if eq $paginator.PageNumber 1 -}}
+        {{ partial "ba-hero.html" . }}
+    {{- end -}}
+
+    <section class="article-list">
+        {{ range $index, $element := $paginator.Pages }}
+            {{ partial "article-list/default" . }}
+        {{ end }}
+    </section>
+
+    {{- partial "pagination.html" . -}}
+    {{- partial "footer/footer" . -}}
+{{ end }}
+
+{{ define "right-sidebar" }}
+    {{ partial "sidebar/right.html" (dict "Context" . "Scope" "homepage") }}
+{{ end }}

@@ -138,3 +138,34 @@ for(int i = 1;i < len;i ++){
 }
 
 ```
+后来改成这样了：
+
+```cpp
+#include<bits/stdc++.h>
+using namespace std;
+const int N = 1e5+5;
+
+char a[N],b[N];
+int pre[N];
+
+int main(){
+    cin >> a[1] >> b[1];
+    int len = strlen(b+1);
+    for(int i = 1;i < len;i ++){
+        int j = pre[i];
+        while(j > 0 && b[i+1] != b[j+1]) j = pre[j];
+        if(b[i+1] == b[j+1])j ++;
+        pre[i+1] = j;
+    }
+    int k = strlen(a+1);
+    for(int i  = 1;i <= k;i ++){
+        int m = 0, j = pre[0];
+        while(a[i+j] == b[j+1])m++,j++;
+        // 优化
+        while(j>0 && a[1+1] != b[j+1]) j = pre[j];
+        if(j == len){
+            // 在a中找到相同的字符串p
+        }
+    }
+}
+```

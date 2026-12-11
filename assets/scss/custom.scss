@@ -193,7 +193,6 @@ body {
 .tagCloud-tags a {
     background-color: #f4faff;
     color: #1b6fc4;
-    border: 0px solid rgba(31, 122, 224, 0.12);
 
     &:hover {
         background-color: #e8f4ff;
@@ -204,7 +203,6 @@ body {
 :root[data-scheme="dark"] .tagCloud-tags a {
     background-color: rgba(90, 182, 255, 0.1);
     color: #a6d4ff;
-    border-color: rgba(90, 182, 255, 0.18);
 }
 
 /* ---------- 搜索框 ---------- */

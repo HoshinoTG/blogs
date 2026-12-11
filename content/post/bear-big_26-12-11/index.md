@@ -3,7 +3,7 @@ title: 熊大在2026年12月11日间的一些神奇的算法
 slug: bear-big_26-12-11
 date: 2026-12-11T11:00:00+08:00
 lastmod: 2026-12-11T11:00:00+08:00
-img: cover.jpg
+image: cover.jpg
 categories:
     - technology
 tags:
@@ -115,6 +115,26 @@ int main(){
         cin >> a;
         build(a);
     }
+}
+
+```
+熊大的意识流写法：
+
+```cpp
+#include<bits/stdc++.h>
+
+const int N = 1e5+5;
+
+char a[N],b[N];
+cin >> a+1 >> b+1;
+
+int len = strlen(b+1);
+
+for(int i = 1;i < len;i ++){
+    int j = pre[i];
+    while(j > 0 && b[i+1] !== b[j+1]) j = pre[j];
+    if(b[i+1] == b[j+1])j ++;
+    pre[i+1] = j;
 }
 
 ```
